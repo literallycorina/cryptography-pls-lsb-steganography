@@ -4,7 +4,7 @@ import os
 
 
 def main():
-    select = input("Enter E for Encoding D for Decoding :")
+    select = input("Enter E for Encoding D for Decoding :").strip().upper()
     if select == 'E':
         if os.path.exists("out.txt"):
             os.remove("out.txt")
@@ -12,36 +12,45 @@ def main():
             os.remove("pls.txt.enc")
         if os.path.exists("pls.txt"):
             os.remove("pls.txt")
-        if os.path.exists("images/out1.png"):
-            os.remove("images/out1.png")
+        if os.path.exists(lsb.STEGO_IMAGE):
+            os.remove(lsb.STEGO_IMAGE)
 
-        if os.path.exists("images/in1.png"):
+        if os.path.exists(lsb.COVER_IMAGE):
             secretMessage = input("Enter the secret message :")
             passwordText = input("Password :")
             encodedMessage = Cipher.encrypt(secretMessage, passwordText)
             print(encodedMessage)
-            lsb.LsbEncoding(encodedMessage)
-            if os.path.exists("pls.txt"):
-                os.remove("pls.txt")
-        else : print("Image is not Present")
+            try:
+                lsb.LsbEncoding(encodedMessage)
+            except ValueError as e:
+                print("Encoding failed:", e)
+            finally:
+                # never leave the plaintext PLS on disk
+                if os.path.exists("pls.txt"):
+                    os.remove("pls.txt")
+        else:
+            print("Image is not Present")
 
-
-
-    if select == 'D':
-        if os.path.exists("pls.txt.enc"):
+    elif select == 'D':
+        if not os.path.exists("pls.txt.enc"):
+            print("PLS file is not present !")
+            return
+        try:
             decodedText = lsb.LsbDecoding()
             print(decodedText)
             password = input("Enter the password :")
             finalMessage = Cipher.decrypt(decodedText, password)
-            print("Final message :", finalMessage)
-        else :
-            print("PLS file is not present !")
+        except ValueError as e:
+            print("Decoding failed:", e)
+            print("pls.txt.enc was kept, so you can try again.")
+            return
+        print("Final message :", finalMessage)
+        # The PLS is single-use: delete it only after a successful decode.
+        os.remove("pls.txt.enc")
+
+    else:
+        print("Please enter E or D.")
 
 
-
-
-
-
-
-
-main()
+if __name__ == "__main__":
+    main()
