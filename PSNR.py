@@ -3,9 +3,8 @@ import cv2
 import numpy as np
 
 def PSNR(original, compressed):
-    mse = np.mean((original - compressed) ** 2)
-    err = np.sum((original.astype("float") - compressed.astype("float")) ** 2)
-    err /= float(original.shape[0] * original.shape[1])
+    # Cast to float first: subtracting uint8 arrays wraps around (e.g. 3 - 5 = 254).
+    mse = np.mean((original.astype("float") - compressed.astype("float")) ** 2)
     if (mse == 0):
         return 100
     max_pixel = 255.0
