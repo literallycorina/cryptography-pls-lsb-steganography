@@ -41,3 +41,63 @@ Image steganography is the art of hiding data into images. Secret data such as m
 3. Commit your changes (`git commit -am 'Add some fooBar'`)
 4. Push to the branch (`git push origin feature/fooBar`)
 5. Create a new Pull Request
+-------------------------------------------------------------------------------------------------------------
+UPDATE (CORINA): how to run our version (draft, to be rewritten)
+
+### Setup (once)
+```sh
+python3 -m venv .venv
+source .venv/bin/activate          # run this in every new terminal
+pip install pillow numpy pyaes pbkdf2 pycryptodomex opencv-python matplotlib
+```
+
+### Original PLS + AES (`main.py`)
+Test message from the paper: `This secret message has to be embedded into the image`
+Password used: pw1
+Password for PLS: plspw
+```sh
+python3 main.py     # E -> message -> password -> PLS password  (writes images/out1.png + pls.txt.enc)
+python3 main.py     # D -> PLS password -> password              (prints the message)
+```
+To test Image 3/4/5, first run `cp images/in3.png images/in1.png` (or in4/in5).
+
+### Reproduce the paper's Table I
+```sh
+git checkout images/in1.png images/out1.png   # make sure the authors' images are in place
+python3 PSNR.py                               # Image2 is skipped (out2.png missing)
+```
+
+### Restore after testing (always do this before committing)
+```sh
+git checkout images/in1.png images/out1.png
+rm -f pls.txt.enc
+```
+
+### Sequential LSB + AES, no PLS (`main_sequential.py`)
+```sh
+python3 main_sequential.py   # E -> image number (1,3,4,5) -> message -> password
+python3 main_sequential.py   # D -> same image number -> password
+```
+Writes `images/seq_outN.png`, so nothing needs restoring (don't commit these files).
+
+### PLS vs sequential comparison (`experiments.py`)
+```sh
+python3 experiments.py
+```
+Prints image quality (MSE/PSNR vs Table I) and overhead (pls.txt.enc size), and saves
+`results/quality.csv`, `results/overhead.csv` and `results/changes_imageN.png`.
+Doesn't modify anything in `images/`. Conclusion is at the bottom of the file.
+
+### Files we added or changed
+| File | What it is |
+|---|---|
+| `LSB.py`, `AES.py`, `main.py`, `PSNR.py` | Authors' code with bug fixes (see AI_AUDIT rows 3-6) |
+| `SequentialLSB.py` | Sequential LSB (no PLS), same embedding rule |
+| `main_sequential.py` | Prompts for sequential + AES |
+| `experiments.py` | Runs both methods and compares them |
+| `AI_AUDIT.md` | AI use log |
+
+### Notes
+- Our PSNR for the paper's message is ~73-81 dB, not the paper's 44-48 dB: Table I only matches the authors' own `out*.png` files.
+- PLS results vary slightly per run (the PLS is random).
+- Push to `origin` (our repo), never `upstream` (the authors' repo).
