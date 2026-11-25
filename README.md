@@ -103,17 +103,13 @@ Doesn't modify anything in `images/`. Conclusion is at the bottom of the file.
 - Push to `origin` (our repo), never `upstream` (the authors' repo).
 
 ### Reference to prior work
-```sh
 S. M. Masud Karim, M. S. Rahman and M. I. Hossain, "A new approach for LSB based image steganography using secret key," 14th International Conference on Computer and Information Technology (ICCIT 2011), Dhaka, 2011, pp. 286–291.
 DOI: 10.1109/ICCITechn.2011.6164800 (https://doi.org/10.1109/ICCITechn.2011.6164800)
 
 This paper is cited by the central work (citation number [2]) and is the closest earlier approach: it also uses a secret key to decide how data is placed in the LSBs, instead of plain sequential embedding. The central paper extends that idea with a randomly generated Pixel Locator Sequence (PLS) that is itself encrypted with AES.
-```
 
 ### Reference in contemporary work
-```sh
 Saralya Roy and Md. Moinul Islam, "A Hybrid Secured Approach Combining LSB Steganography and AES Using Mosaic Images for Ensuring Data Security," SN Computer Science, vol. 3, art. 153, 2022.
 DOI: 10.1007/s42979-022-01046-8 (https://doi.org/10.1007/s42979-022-01046-8)
 
 This paper cites the PLS approach (its reference [40]) as an example of combining random data distribution with AES-encrypted LSB embedding, and proposes a different improvement based on mosaic cover images.
-```
