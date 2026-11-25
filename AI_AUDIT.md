@@ -44,7 +44,7 @@ _Role is one of: Reviewer, Archaeologist, Student Researcher, Reproducibility Ch
 | 9 | 11/22/26 | Reproducibility Checker | Said Table I couldn't be reproduced and gave embedding commands instead of the right one (`python3 PSNR.py` on the authors' `out*.png`) | OC | No | Found the right command from an image in the repo; PSNR.py then matched Table I within 0.3 dB | Corina |
 | 10 | 11/22/26 | Reproducibility Checker | Explained why PLS on the images gives ~70-80 dB: only ~318 pixels change, each value by at most 1 (MSE ~0.003) | OK | Partially | Own runs gave 73-81 dB and the math checks out; why the authors' `out*.png` differ so much can't be confirmed without the authors | Corina |
 | 11 | 11/23/26 | Reproducibility Checker | Misstated pixel count for the paper's message (168 pixels / 56 bytes; actually 318 pixels / 106 hex chars) | MR | No | Caught when `experiments.py` printed 318 pixels; corrected | Corina |
-
+| 12 | 11/25/26 | Archaeologist | Located a paper cited in the current one and another one citing the current paper | OK | yes | Made sure both papers existed and were referenced on the paper or referenced the paper, respectively | Alejandra |
 ## End-of-semester summary (fill in before the final demo)
 
 - **Total AI outputs logged:** ______
