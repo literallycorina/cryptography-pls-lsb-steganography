@@ -46,18 +46,19 @@ _Role is one of: Reviewer, Archaeologist, Student Researcher, Reproducibility Ch
 | 11 | 11/22/26 | Reproducibility Checker | Explained why PLS on the images gives ~70-80 dB: only ~318 pixels change, each value by at most 1 (MSE ~0.003) | OK | Partially | Own runs gave 73-81 dB and the math checks out; why the authors' `out*.png` differ so much can't be confirmed without the authors | Corina |
 | 12 | 11/23/26 | Reproducibility Checker | Misstated pixel count for the paper's message (168 pixels / 56 bytes; actually 318 pixels / 106 hex chars) | MR | No | Caught when `experiments.py` printed 318 pixels; corrected | Corina |
 | 13 | 11/25/26 | Archaeologist | Located a paper cited in the current one and another one citing the current paper | OK | yes | Made sure both papers existed and were referenced on the paper or referenced the paper, respectively | Alejandra |
+| 14 | 10/4/26 | Quanta Correspondent | AI summary of the paper for a broad audience (problem: sequential LSB is easy to read back; contributions: AES-encrypted message, PLS via Fisher-Yates shuffle, evaluation on 5 images with MSE/PSNR and histograms). It also said the authors "interpret" the 44.6-48.3 dB PSNR as acceptable visual quality | MR | Partially | Wrote our own broad-audience overview of the paper first (proposal, Task 1), then compared it with the AI's point by point using quotes from the paper. The problem statement and PLS description matched the paper; the paper reports the PSNR values in Table I but never interprets them, so that claim was added by the AI. (Logged from the proposal after the fact.) | Alejandra |
+
 ## End-of-semester summary (fill in before the final demo)
 
-- **Total AI outputs logged:** ______
-- **Verified correct:** ______
-- **Failed verification:** ______
+- **Total AI outputs logged:** 14
+- **Verified correct:** 11 (rows 1-9, 11, 13; rows 3 and 11 only partially verified)
+- **Failed verification:** 3 (row 10, OC; row 12, MR; row 14, MR: partially, the summary was right except for one added claim)
 
 **The two most consequential AI failures** (present these in Task 6, lessons learned):
 
 - **Failure 1:** The AI said Table I couldn't be reproduced and gave us embedding commands that produced ~74-81 dB instead of the paper's 44-48 dB. The right step was simply running `python3 PSNR.py` on the authors' own output images files, which we found from an image in the repo.
-- **Failure 2:**
+- **Failure 2:** The AI said the paper's message needed 168 pixels / 56 bytes, when it actually takes 318 pixels (106 hex characters after AES encryption). We caught it only because `experiments.py` printed the real pixel count; if we had trusted the AI's number, our capacity and overhead comparison between PLS and sequential LSB would have been wrong.
 
 **Which verification habit saved your team the most time?**
 
-Having a full understanding of the orginal repo from the author. Therfore we are able to compare the AI results against a known refernece before trusting it: reproducing paper's Table I values and the authors' 
-own image files.
+Having a full understanding of the original repo from the authors. Because of that, we could compare the AI's results against a known reference before trusting them: the paper's Table I values and the authors' own image files.
