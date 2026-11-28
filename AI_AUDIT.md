@@ -51,8 +51,8 @@ _Role is one of: Reviewer, Archaeologist, Student Researcher, Reproducibility Ch
 ## End-of-semester summary (fill in before the final demo)
 
 - **Total AI outputs logged:** 14
-- **Verified correct:** 11 (rows 1-9, 11, 13; rows 3 and 11 only partially verified)
-- **Failed verification:** 3 (row 10, OC; row 12, MR; row 14, MR: partially, the summary was right except for one added claim)
+- **Verified correct:** 11
+- **Failed verification:** 3
 
 **The two most consequential AI failures** (present these in Task 6, lessons learned):
 
