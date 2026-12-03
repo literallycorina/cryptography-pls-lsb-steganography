@@ -1,5 +1,9 @@
 Image,Hex chars embedded,Pixels used,PLS colour values changed,Sequential colour values changed,pls.txt.enc size (bytes),Sequential extra file (bytes)
-Image1,106,318,434,447,1864,0
-Image3,106,318,443,495,2120,0
-Image4,106,318,404,481,2088,0
-Image5,106,318,421,470,2104,0
+Image1,106,318,399,447,1880,0
+Image3,106,318,409,495,2104,0
+Image4,106,318,435,481,2088,0
+Image5,106,318,417,470,2104,0
+Image6,106,318,453,472,2120,0
+Image7,106,318,397,475,2072,0
+Image8,106,318,423,453,1896,0
+Image9,106,318,427,452,2184,0
