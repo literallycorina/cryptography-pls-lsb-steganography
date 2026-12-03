@@ -48,6 +48,12 @@ Values we used for testing (the test message is from the paper):
 | Password | `pw1` |
 | PLS password | `plspw` |
 
+Long message (524 characters, used for the message-length test; `experiments.py` also repeats it 10 times):
+
+```text
+Dear Agent Whiskers, the mission to steal the Thanksgiving turkey has failed because the dog wanted belly rubs in the middle of the getaway. Our backup plan was to blame the toddler, but the toddler has hired a lawyer and is refusing to answer questions without a juice box. The goldfish saw everything, although luckily it forgot everything three seconds later. Please send more catnip, a fake mustache, and the password to the good Wi-Fi. This message will self-destruct as soon as I figure out how to work the can opener.
+```
+
 ```sh
 python3 main.py     # choose E, then enter message, password, PLS password
                     #   -> writes images/out1.png and pls.txt.enc
@@ -55,7 +61,7 @@ python3 main.py     # choose D, then enter PLS password, password
                     #   -> prints the hidden message
 ```
 
-`main.py` always uses `images/in1.png`. To test another image, first run `cp images/in3.png images/in1.png` (or `in4`, `in5`).
+`main.py` always uses `images/in1.png`. To test another image, first run `cp images/in3.png images/in1.png` (or `in4` to `in9`).
 
 ### 2. Reproduce the paper's Table I (`PSNR.py`)
 
@@ -67,7 +73,7 @@ python3 PSNR.py
 ### 3. Sequential LSB + AES, no PLS (`main_sequential.py`)
 
 ```sh
-python3 main_sequential.py   # choose E, then image number (1, 3, 4, 5), message, password
+python3 main_sequential.py   # choose E, then image number (1, 3-9), message, password
 python3 main_sequential.py   # choose D, then the same image number, password
 ```
 
@@ -75,11 +81,18 @@ This writes `images/seq_outN.png` and never touches the authors' files. Don't co
 
 ### 4. PLS vs sequential comparison (`experiments.py`)
 
+To test your own photos, put exactly 4 JPG or PNG files in `my_photos/` (git ignores this folder) and run `prepare_photos.py` first. It makes `images/in6.png` to `in9.png`. Missing photos are skipped.
+
 ```sh
+python3 prepare_photos.py    # only needed when the photos change
 python3 experiments.py
 ```
 
-This prints image quality (MSE/PSNR next to Table I) and the overhead of `pls.txt.enc`, then saves `results/quality.csv`, `results/overhead.csv` and `results/changes_imageN.png`. It doesn't modify anything in `images/`. Our conclusion is written at the bottom of the file.
+This prints image quality (MSE/PSNR next to Table I) and the overhead of `pls.txt.enc`, then shows how PSNR changes with message length (53, 524 and 5,249 characters). It saves `results/quality.csv`, `results/overhead.csv`, `results/message_length.csv`, `results/psnr_vs_length.png` and `results/changes_imageN.png`. It doesn't modify anything in `images/`. Our conclusion is written at the bottom of the file.
+
+![PSNR against message length for all 8 images, PLS and sequential](results/psnr_vs_length.png)
+
+Making the message 10 times longer lowers PSNR by about 10 dB for both methods.
 
 ### Restore after testing (do this before committing)
 
@@ -99,7 +112,7 @@ rm -f pls.txt.enc
 
 **Doesn't work / limitations**
 - **Image 2 is missing from Table I:** the authors' repo has no `out2.png`, so `PSNR.py` skips it.
-- **Our PSNR doesn't match the paper's:** embedding the paper's message ourselves gives about 73–81 dB, not the paper's 44–48 dB. Only the authors' own `out*.png` files reproduce their numbers, and we can't tell how those files were made.
+- **Our PSNR doesn't match the paper's:** embedding the paper's message ourselves gives about 73–84 dB across all 8 images (73–81 dB on the paper's), not the paper's 44–48 dB. Only the authors' own `out*.png` files reproduce their numbers, and we can't tell how those files were made.
 - **PLS results vary between runs:** the PLS is random, so MSE/PSNR change slightly each time.
 - **`main.py` only reads `images/in1.png`:** other images have to be copied over it, as described above.
 - **The receiver needs `pls.txt.enc` as well as the image:** this is part of the paper's design, not a bug, but it is extra data that has to be sent.
@@ -111,7 +124,8 @@ rm -f pls.txt.enc
 | `LSB.py`, `AES.py`, `main.py`, `PSNR.py` | Authors' code with our bug fixes (see AI_AUDIT rows 4-7) |
 | `SequentialLSB.py` | Sequential LSB (no PLS), using the same embedding rule as `LSB.py` |
 | `main_sequential.py` | Prompts for sequential LSB + AES |
-| `experiments.py` | Runs both methods and compares them |
+| `experiments.py` | Runs both methods and compares them, including message-length tests |
+| `prepare_photos.py` | Prepares our own photos as `images/in6.png` to `in9.png` |
 | `results/` | Output of `experiments.py` |
 | `AI_AUDIT.md` | Log of every AI output we relied on and how we verified it |
 
